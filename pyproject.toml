@@ -1,0 +1,9 @@
+[project]
+name = "trespassing-detection"
+version = "0.1.0"
+description = "Camera-based trespassing detection demo"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.uv]
+package = false

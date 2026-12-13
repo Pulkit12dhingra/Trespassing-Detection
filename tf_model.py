@@ -5,6 +5,7 @@ from keras.applications.vgg16 import preprocess_input
 from keras.applications.vgg16 import decode_predictions
 from keras.preprocessing.image import load_img
 from flask import Flask, render_template, Response
+from camera_utils import read_camera_frame
 
 
 app = Flask(__name__)
@@ -27,7 +28,10 @@ warning=[]
 def gen():
 	while(True) :
 		awareness=0
-		ret,frame = cap.read()
+		frame = read_camera_frame(cap)
+		if frame is None:
+			cap.release()
+			break
 		image = cv2.resize(frame,(224, 224))
 		gray=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
 		faces=faceDetect.detectMultiScale(gray, 1.3,5)
