@@ -87,8 +87,8 @@ def gen():
 
 		ret, jpeg = cv2.imencode('.jpg', frame)
 		image= jpeg.tobytes()
-		yield (b'--frame\\r\\n'
-               b'Content-Type: image/jpeg\\r\\n\\r\\n' + image + b'\\r\\n\\r\\n')
+		yield (b'--frame\r\n'
+               b'Content-Type: image/jpeg\r\n\r\n' + image + b'\r\n\r\n')
 
 		key = cv2.waitKey(1) & 0xFF
 
